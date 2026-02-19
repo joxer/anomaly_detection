@@ -1,0 +1,33 @@
+[package]
+name = "tapo-bird-counter"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["ingest_ffmpeg"]
+ingest_ffmpeg = ["ingest/ingest_ffmpeg"]
+ingest_opencv = ["ingest/ingest_opencv"]
+metrics_prometheus = ["dep:prometheus", "dep:axum"]
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true
+toml.workspace = true
+clap.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+chrono.workspace = true
+tokio.workspace = true
+ort.workspace = true
+sunrise.workspace = true
+ndarray.workspace = true
+
+ingest = { path = "../ingest", default-features = false }
+vision = { path = "../vision" }
+
+axum = { workspace = true, optional = true }
+prometheus = { workspace = true, optional = true }

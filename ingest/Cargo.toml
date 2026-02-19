@@ -1,0 +1,19 @@
+[package]
+name = "ingest"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["ingest_ffmpeg"]
+ingest_ffmpeg = []
+ingest_opencv = ["dep:opencv"]
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+chrono.workspace = true
+serde.workspace = true
+tracing.workspace = true
+
+opencv = { version = "0.92", optional = true, default-features = false, features = ["videoio", "imgproc"] }
